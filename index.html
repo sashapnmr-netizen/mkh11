@@ -161,6 +161,7 @@ body.searching .main{display:none}
 @media(max-width:640px){
 .brand{display:none}nav.views{grid-column:1/-1}
 .xw{grid-template-columns:minmax(0,1fr)}
+.dh{grid-template-columns:minmax(0,1fr)}
 .whead{display:none}
 .wrow{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;background:var(--soft)}
 .wrow .arr{display:none}
@@ -247,6 +248,9 @@ dialog legend{font-weight:600;margin-bottom:8px}
 .sw input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--i11)}
 .sw small{display:block;color:var(--muted);font-size:13px}
 .toast button{margin-left:12px;border:0;background:var(--bg);color:var(--ink);font-weight:600;padding:6px 10px;border-radius:6px;cursor:pointer}
+.disc{border:1px solid color-mix(in srgb,var(--i10) 40%,var(--line));background:color-mix(in srgb,var(--i10) 7%,var(--panel));border-radius:10px;padding:12px 14px;margin:20px 0 4px;font-size:14.5px;line-height:1.5;max-width:86ch}
+.disc b{display:block;margin-bottom:2px}
+.disc a{color:var(--i10);font-weight:600}
 .care{border-left:4px solid var(--dsm);background:color-mix(in srgb,var(--dsm) 9%,var(--panel));border-radius:0 10px 10px 0;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.5}
 .care b{display:block;margin-bottom:2px}
 .support{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:18px;color:var(--ink);font-size:14.5px}
@@ -300,7 +304,7 @@ dialog legend{font-weight:600;margin-bottom:8px}
   <p>Безкоштовна лінія психологічної підтримки «Ти як?» Національної психологічної асоціації: <span class="tel">0 800 100 102</span>.</p>
   <p>Фахівці теж виснажуються. Звернутися по підтримку для себе є нормальною частиною професійної гігієни.</p></section>
   <p>Мова цього довідника ставить людину на перше місце: «людина з шизофренією», а не «шизофренік». Діагноз описує стан, а не особистість. Застарілі й стигматизуючі терміни працюють лише як пошукові синоніми і позначені як застарілі.</p>
-  <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. </p><p>Працює без інтернету: відкрийте сайт один раз з мережею, і він збережеться на пристрої. На Android натисніть «Встановити» в шапці або «Додати на головний екран» у меню браузера; на iPhone у Safari: «Поділитися» → «На початковий екран».</p><p>Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
+  <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. </p><p>Працює без інтернету: відкрийте сайт один раз з мережею, і він збережеться на пристрої. На Android натисніть «Встановити» в шапці або «Додати на головний екран» у меню браузера; на iPhone у Safari: «Поділитися» → «На початковий екран».</p><p>Коди й назви МКХ-11: International Classification of Diseases, Eleventh Revision (ICD-11), World Health Organization (WHO) 2019, ліцензія CC BY-ND 3.0 IGO. Українські описи є доповненням, яке не походить від ВООЗ і ВООЗ не схвалене. Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
 </footer>
 <div class="tray" id="tray" hidden><span class="codes"></span><a href="#compare">Порівняти</a><button aria-label="Очистити порівняння">×</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -428,8 +432,9 @@ function renderDetail(e){
   <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
   <button class="ib txt" data-cmp="${esc(e.c)}" aria-pressed="${cmp.includes(e.c)}" title="Додати до порівняння"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Порівняти</button></div></div>
   <div class="xw">${xs("x11","МКХ-11",[[e.c,e.n]],e.sub?`<small class="lb">${e.sub.length} підкодів</small>`:"")}${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>
-  <section class="s"><h2>Опис</h2><p>${esc(e.d)}</p></section>
-  ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
+  <div class="disc" role="note"><b>Неофіційний клінічний огляд</b>Текст нижче складено українською за змістом МКХ-11 ВООЗ, своїми словами. Це не переклад і не офіційний текст: точні формулювання звіряйте з оригіналом. Довідник не замінює клінічного судження. <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Відкрити оригінал МКХ-11 (код ${esc(e.c)} скопіюється для пошуку)</a></div>
+  <section class="s"><h2>Опис <small>огляд за МКХ-11</small></h2><p>${esc(e.d)}</p></section>
+  ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Стислий огляд за CDDR ВООЗ. Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
   ${e.sub&&e.sub.length?`<section class="s"><h2>Підтипи та коди <small>Натисніть рядок, щоб скопіювати</small></h2><div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   ${e.q&&e.q.length?`<section class="s"><h2>Кваліфікатори та специфікатори</h2><ul class="plain">${e.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
   ${e.dd&&e.dd.length?`<section class="s"><h2>Диференційна діагностика</h2><div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div></section>`:""}
@@ -447,6 +452,7 @@ function renderHome(){
   const lab=(e,sys,code)=>{const f=(e[sys]||[]).find(x=>x[0]===code);return f?f[1]:""};
   $("#main").innerHTML=`<div class="card home"><h1>Один пошук по трьох класифікаціях</h1>
   <p class="lead">Введіть код МКХ-11, МКХ-10 чи DSM-5-TR або назву українською чи англійською. Картка діагнозу покаже опис, діагностичні вимоги, диференційну діагностику та відповідники в інших системах.</p>
+  <div class="disc" role="note"><b>Важливо</b>Описи й вимоги тут є неофіційним клінічним оглядом МКХ-11 українською, складеним своїми словами. Це не офіційний переклад ВООЗ: перед встановленням діагнозу та кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener">оригіналом МКХ-11</a> і <a href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener">CDDR ВООЗ</a>. Довідник не замінює клінічного судження і не є нормативним документом МОЗ.</div>
   <div class="chips">${["F32.1","6B41","F60.3","F43.1","ПТСР","біполярний","borderline","дефіцит уваги"].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>
   <div class="walk"><div class="whead"><span class="c10">МКХ-10</span><span></span><span class="c11">МКХ-11</span><span></span><span class="cds">DSM-5-TR</span></div>
   ${WALK.map(([a,b,c])=>{const e=BY[b];return e?`<a class="wrow" href="#${hid(b)}" style="text-decoration:none"><span class="wcell"><span class="code c10">${a}</span>${esc(lab(e,"i10",a))}</span><span class="arr"></span><span class="wcell w11"><span class="code c11">${b}</span><b>${esc(e.n)}</b></span><span class="arr l"></span><span class="wcell"><span class="code cds">${c}</span>${esc(lab(e,"dsm",c))}</span></a>`:""}).join("")}</div>
@@ -493,7 +499,7 @@ document.addEventListener("click",ev=>{
   else if(t.id==="cpy")copy(cur.c+" "+cur.n);
   else if(t.dataset.s){scope=t.dataset.s;store.set("scope",scope);document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b===t));renderList()}
   else if(t.closest("#tabs")){tab=t.dataset.t;renderList()}
-  else if(t.closest("#req")){const on=!t.classList.contains("on");t.classList.toggle("on",on);t.setAttribute("aria-checked",on);const all=document.querySelectorAll("#req li:not(.hd)"),n=document.querySelectorAll("#req li.on").length;$("#cnt").textContent=n?`Відмічено ${n} з ${all.length}`:"Відмічайте наявні ознаки"}
+  else if(t.closest("#req")){const on=!t.classList.contains("on");t.classList.toggle("on",on);t.setAttribute("aria-checked",on);const all=document.querySelectorAll("#req li:not(.hd)"),n=document.querySelectorAll("#req li.on").length;$("#cnt").textContent=n?`Відмічено ${n} з ${all.length}`:"Стислий огляд за CDDR ВООЗ. Відмічайте наявні ознаки"}
 });
 document.addEventListener("keydown",ev=>{
   if(ev.key==="/"&&document.activeElement!==$("#q")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();$("#q").focus()}
