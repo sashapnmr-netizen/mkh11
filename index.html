@@ -432,9 +432,13 @@ function renderDetail(e){
   <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
   <button class="ib txt" data-cmp="${esc(e.c)}" aria-pressed="${cmp.includes(e.c)}" title="Додати до порівняння"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Порівняти</button></div></div>
   <div class="xw">${xs("x11","МКХ-11",[[e.c,e.n]],e.sub?`<small class="lb">${e.sub.length} підкодів</small>`:"")}${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>
-  <div class="disc" role="note"><b>Неофіційний клінічний огляд</b>Текст нижче складено українською за змістом МКХ-11 ВООЗ, своїми словами. Це не переклад і не офіційний текст: точні формулювання звіряйте з оригіналом. Довідник не замінює клінічного судження. <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Відкрити оригінал МКХ-11 (код ${esc(e.c)} скопіюється для пошуку)</a></div>
+  <div class="disc" role="note"><b>Неофіційний клінічний огляд${e.chk?" · доповнено за змістом МКХ-11":""}</b>Текст нижче складено українською за змістом МКХ-11 ВООЗ, своїми словами. Це не переклад і не офіційний текст: точні формулювання звіряйте з оригіналом. Довідник не замінює клінічного судження. <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Відкрити оригінал МКХ-11 (код ${esc(e.c)} скопіюється для пошуку)</a></div>
   <section class="s"><h2>Опис <small>огляд за МКХ-11</small></h2><p>${esc(e.d)}</p></section>
   ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Стислий огляд за CDDR ВООЗ. Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
+  ${e.dur?`<section class="s"><h2>Тривалість і часові межі</h2><p>${esc(e.dur)}</p></section>`:""}
+  ${e.sev?`<section class="s"><h2>Оцінка тяжкості</h2><ul class="plain">${e.sev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+  ${e.ex?`<section class="s"><h2>Критерії виключення</h2><ul class="plain">${e.ex.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+  ${e.bn?`<section class="s"><h2>Межа з нормою</h2><ul class="plain">${e.bn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
   ${e.sub&&e.sub.length?`<section class="s"><h2>Підтипи та коди <small>Натисніть рядок, щоб скопіювати</small></h2><div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   ${e.q&&e.q.length?`<section class="s"><h2>Кваліфікатори та специфікатори</h2><ul class="plain">${e.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
   ${e.dd&&e.dd.length?`<section class="s"><h2>Диференційна діагностика</h2><div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div></section>`:""}
@@ -529,6 +533,9 @@ function renderCompare(){
   ${col(e=>`<div class="hd2"><span class="code">${esc(e.c)}</span><a href="#${hid(e.c)}">${esc(e.n)}</a><br><button class="btn" data-cmp="${esc(e.c)}" aria-pressed="true">Прибрати</button></div>`)}
   <div class="rt">Опис</div>${col(e=>`<div>${esc(e.d)}</div>`)}
   <div class="rt">Основні діагностичні вимоги</div>${col(e=>`<div>${li(e.r)}</div>`)}
+  <div class="rt">Тривалість</div>${col(e=>`<div>${esc(e.dur||"—")}</div>`)}
+  <div class="rt">Критерії виключення</div>${col(e=>`<div>${li(e.ex)}</div>`)}
+  <div class="rt">Межа з нормою</div>${col(e=>`<div>${li(e.bn)}</div>`)}
   <div class="rt">Кваліфікатори</div>${col(e=>`<div>${li(e.q)}</div>`)}
   <div class="rt">МКХ-10</div>${col(e=>`<div>${codes(e.i10,"c10")}</div>`)}
   <div class="rt">DSM-5-TR</div>${col(e=>`<div>${codes(e.dsm,"cds")}</div>`)}
