@@ -265,6 +265,27 @@ dialog legend{font-weight:600;margin-bottom:8px}
 :root[data-read=easy] p,:root[data-read=easy] li,:root[data-read=easy] .nm,:root[data-read=easy] td{line-height:1.8}
 :root[data-read=easy] .code{letter-spacing:.06em}
 :root[data-motion=reduce] *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.maps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 0;font-size:14px}
+.maps .lb{color:var(--muted);margin-right:4px}
+.maps .code{font-size:13px}
+.notes{display:grid;gap:2px}
+.notes h3{font:700 15px Manrope,sans-serif;margin:12px 0 4px}
+.notes h3:first-child{margin-top:0}
+.discl{font-size:13px;color:var(--muted);margin:24px 0 0;max-width:86ch;line-height:1.5}
+.discl a{color:var(--i10)}
+.mores{margin-top:18px;border-top:1px solid var(--line)}
+details.more{border-bottom:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;padding:14px 4px;font:700 16px Manrope,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font:400 22px Inter,sans-serif;color:var(--muted)}
+details.more[open] summary::after{content:"−"}
+details.more summary small{font:500 13px Inter,sans-serif;color:var(--muted);margin-right:auto}
+.mbody{padding:0 0 18px}
+.mbody .xw{margin:0}
+.en .pill{margin-left:6px;vertical-align:middle}
+.card .meta{display:none}
+.about summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0}
+.about[open] summary{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -303,8 +324,11 @@ dialog legend{font-weight:600;margin-bottom:8px}
   <p>Якщо людині зараз загрожує небезпека: екстрена допомога <span class="tel">112</span> або швидка <span class="tel">103</span>.</p>
   <p>Безкоштовна лінія психологічної підтримки «Ти як?» Національної психологічної асоціації: <span class="tel">0 800 100 102</span>.</p>
   <p>Фахівці теж виснажуються. Звернутися по підтримку для себе є нормальною частиною професійної гігієни.</p></section>
+  <p>Неофіційний довідник для фахівців: описи складено своїми словами за змістом МКХ-11, це не переклад ВООЗ.</p>
+  <details class="about"><summary>Про довідник, мову, ліцензії та офлайн</summary>
   <p>Мова цього довідника ставить людину на перше місце: «людина з шизофренією», а не «шизофренік». Діагноз описує стан, а не особистість. Застарілі й стигматизуючі терміни працюють лише як пошукові синоніми і позначені як застарілі.</p>
   <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. </p><p>Працює без інтернету: відкрийте сайт один раз з мережею, і він збережеться на пристрої. На Android натисніть «Встановити» в шапці або «Додати на головний екран» у меню браузера; на iPhone у Safari: «Поділитися» → «На початковий екран».</p><p>Коди й назви МКХ-11: International Classification of Diseases, Eleventh Revision (ICD-11), World Health Organization (WHO) 2019, ліцензія CC BY-ND 3.0 IGO. Українські описи є доповненням, яке не походить від ВООЗ і ВООЗ не схвалене. Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
+  </details>
 </footer>
 <div class="tray" id="tray" hidden><span class="codes"></span><a href="#compare">Порівняти</a><button aria-label="Очистити порівняння">×</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -425,27 +449,29 @@ function renderDetail(e){
   const fav=favs.includes(e.c);const [bid,bcode,bname]=BN[e.b];
   const xs=(cls,h,arr,extra)=>`<div class="xc ${cls}"><h3><span>${h}</span>${extra||""}</h3><ul>${arr.length?arr.map(([c,l])=>`<li>${codeBtn(c)}<span class="lb">${esc(l)}</span></li>`).join(""):'<li class="lb">Немає відповідника</li>'}</ul></div>`;
   let r=(e.r||[]).map(t=>/:$/.test(t)?`<li class="hd">${esc(t)}</li>`:`<li tabindex="0" role="checkbox" aria-checked="false"><span class="bx"></span><span>${esc(t)}</span></li>`).join("");
+  const ul=a=>`<ul class="plain">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  const more=(t,inner,n)=>inner?`<details class="more"><summary>${t}${n?` <small>${n}</small>`:""}</summary><div class="mbody">${inner}</div></details>`:"";
+  const map10=(e.i10||[]).map(x=>x[0]).filter(c=>c!=="—"),mapds=(e.dsm||[]).map(x=>x[0]).filter(c=>c!=="—");
+  const notes=[e.dur?`<h3>Тривалість</h3><p>${esc(e.dur)}</p>`:"",e.ex?`<h3>Виключення</h3>${ul(e.ex)}`:"",e.bn?`<h3>Межа з нормою</h3>${ul(e.bn)}`:"",e.sev?`<h3>Тяжкість</h3>${ul(e.sev)}`:""].join("");
   $("#main").innerHTML=`<div class="card"><button class="back" id="back">← До списку</button>
-  <div class="dh"><div><span class="big code">${esc(e.c)}</span><h1>${esc(e.n)}</h1><p class="en">${esc(e.en)}</p>
-  <div class="meta"><button class="pill" data-blk="${bid}">${esc(bcode)} ${esc(bname)}</button>${e.new?'<span class="pill new">Нове в МКХ-11</span>':""}</div></div>
+  <div class="dh"><div><span class="big code">${esc(e.c)}</span><h1>${esc(e.n)}</h1><p class="en">${esc(e.en)}${e.new?' <span class="pill new">Нове в МКХ-11</span>':""}</p></div>
   <div class="acts"><button class="ib" id="fav" aria-pressed="${fav}" title="${fav?"Прибрати з обраного":"Додати в обране"}" aria-label="Обране"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
   <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
   <button class="ib txt" data-cmp="${esc(e.c)}" aria-pressed="${cmp.includes(e.c)}" title="Додати до порівняння"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Порівняти</button></div></div>
-  <div class="xw">${xs("x11","МКХ-11",[[e.c,e.n]],e.sub?`<small class="lb">${e.sub.length} підкодів</small>`:"")}${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>
-  <div class="disc" role="note"><b>Неофіційний клінічний огляд${e.chk?" · доповнено за змістом МКХ-11":""}</b>Текст нижче складено українською за змістом МКХ-11 ВООЗ, своїми словами. Це не переклад і не офіційний текст: точні формулювання звіряйте з оригіналом. Довідник не замінює клінічного судження. <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Відкрити оригінал МКХ-11 (код ${esc(e.c)} скопіюється для пошуку)</a></div>
-  <section class="s"><h2>Опис <small>огляд за МКХ-11</small></h2><p>${esc(e.d)}</p></section>
-  ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Стислий огляд за CDDR ВООЗ. Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
-  ${e.dur?`<section class="s"><h2>Тривалість і часові межі</h2><p>${esc(e.dur)}</p></section>`:""}
-  ${e.sev?`<section class="s"><h2>Оцінка тяжкості</h2><ul class="plain">${e.sev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
-  ${e.ex?`<section class="s"><h2>Критерії виключення</h2><ul class="plain">${e.ex.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
-  ${e.bn?`<section class="s"><h2>Межа з нормою</h2><ul class="plain">${e.bn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
-  ${e.sub&&e.sub.length?`<section class="s"><h2>Підтипи та коди <small>Натисніть рядок, щоб скопіювати</small></h2><div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
-  ${e.q&&e.q.length?`<section class="s"><h2>Кваліфікатори та специфікатори</h2><ul class="plain">${e.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
-  ${e.dd&&e.dd.length?`<section class="s"><h2>Диференційна діагностика</h2><div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div></section>`:""}
-  ${builderHTML(e)}
-  ${e.ch?`<section class="s"><h2>Що змінилося порівняно з МКХ-10</h2><p class="chg">${esc(e.ch)}</p></section>`:""}
-  ${sourcesHTML(e)}
-  </div>`;
+  <p class="maps">${map10.length?`<span><span class="lb">МКХ-10</span> ${map10.map(c=>`<span class="code c10">${esc(c)}</span>`).join(", ")}</span>`:""}${mapds.length?`<span><span class="lb">DSM-5-TR</span> ${mapds.map(c=>`<span class="code cds">${esc(c)}</span>`).join(", ")}</span>`:""}</p>
+  <section class="s"><h2>Опис</h2><p>${esc(e.d)}</p></section>
+  ${r?`<section class="s"><h2>Діагностичні вимоги <small id="cnt">Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
+  ${notes?`<section class="s notes">${notes}</section>`:""}
+  <p class="discl">Неофіційний клінічний огляд своїми словами за змістом МКХ-11, не переклад. Звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">оригіналом ВООЗ</a> (код скопіюється для пошуку). Не замінює клінічного судження.</p>
+  <div class="mores">
+  ${more("Підтипи та коди",e.sub&&e.sub.length?`<div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div>`:"",e.sub&&e.sub.length)}
+  ${more("Кваліфікатори",e.q&&e.q.length?ul(e.q):"")}
+  ${more("Конструктор коду",builderHTML(e))}
+  ${more("Диференційна діагностика",e.dd&&e.dd.length?`<div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div>`:"")}
+  ${more("Відповідники МКХ-10 і DSM-5-TR",`<div class="xw">${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>`)}
+  ${more("Що змінилося порівняно з МКХ-10",e.ch?`<p>${esc(e.ch)}</p>`:"")}
+  ${more("Джерела",sourcesHTML(e))}
+  </div></div>`;
   $("#back").onclick=()=>{location.hash="";};
   initBuilder(e);
 }
@@ -583,11 +609,11 @@ function builderHTML(e){
   const subs=subOpts(e),q=QUAL.find(x=>x[1].includes(e.c));
   if(!subs.length&&!q)return"";
   const qs=q?(BY[q[0]].sub||[]):[];
-  return `<section class="s"><h2>Конструктор коду <small>Оберіть уточнення для документації</small></h2><div class="bld" id="bld"><div class="bgrid">
+  return `<div class="bld" id="bld"><div class="bgrid">
   ${subs.length?`<div><h3 class="bh">Підтип, епізод, тяжкість</h3><div class="opts"><label class="opt"><input type="radio" name="bsub" value="" checked><span class="code">${esc(e.c)}</span><span>Без уточнення</span></label>${subs.map(([c,l])=>`<label class="opt"><input type="radio" name="bsub" value="${esc(c)}" data-l="${esc(l)}"><span class="code">${esc(c)}</span><span>${esc(l)}</span></label>`).join("")}</div></div>`:""}
   ${q?`<div><h3 class="bh">${esc(q[2])}</h3><div class="opts">${qs.map(([c,l])=>`<label class="opt"><input type="checkbox" name="bq" value="${esc(c)}" data-l="${esc(l)}"><span class="code">${esc(c)}</span><span>${esc(l)}</span></label>`).join("")}</div></div>`:""}
   </div><div class="bout"><div><span class="lbl">Код МКХ-11</span><b class="code" id="b-code"></b></div><div><span class="lbl">Формулювання діагнозу</span><p id="b-text"></p></div><div class="brow"><button class="btn pri" id="b-cc">Копіювати код</button><button class="btn" id="b-ct">Копіювати формулювання</button></div></div>
-  <p class="note" style="margin:0">Додаткові коди об'єднуються в кластер через «/», як у МКХ-11. Перевірте правила кодування вашого закладу.</p></div></section>`;
+  <p class="note" style="margin:0">Додаткові коди об'єднуються в кластер через «/», як у МКХ-11. Перевірте правила кодування вашого закладу.</p></div>`;
 }
 function initBuilder(e){
   const b=$("#bld");if(!b)return;
@@ -607,10 +633,10 @@ const MOZ=[["депресія",/^6A7[0-3]/],["біполярний",/^6A6/],["п
 function sourcesHTML(e){
   const m=MOZ.find(x=>x[1].test(e.c));
   const moz=m?`<a href="https://www.dec.gov.ua/?s=${encodeURIComponent(m[0])}" target="_blank" rel="noopener">Клінічні настанови і протоколи МОЗ<small>Пошук «${esc(m[0])}» у реєстрі ДЕЦ МОЗ. Чинні протоколи переважно ще кодовані за МКХ-10: ${esc((e.i10||[]).slice(0,3).map(x=>x[0]).join(", "))}</small></a>`:`<a href="https://moz.gov.ua/uk/categories/psihichne-zdorovja" target="_blank" rel="noopener">МОЗ України: психічне здоров'я<small>Новини, накази і нормативні документи МОЗ щодо психіатричної допомоги</small></a>`;
-  return `<section class="s"><h2>Джерела</h2><div class="src">
+  return `<div class="src">
   <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Браузер МКХ-11 ВООЗ<small>Офіційна класифікація. Код ${esc(e.c)} скопіюється, вставте його в пошук браузера</small></a>
   <a href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener">CDDR ВООЗ, 2024<small>Clinical descriptions and diagnostic requirements for ICD-11: повний текст англійською</small></a>
-  ${moz}</div></section>`;
+  ${moz}</div>`;
 }
 
 /* ---------- Обробники ---------- */
