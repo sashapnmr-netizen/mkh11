@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Український довідник психіатричних діагнозів МКХ-11 з відповідниками МКХ-10 і DSM-5-TR">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#161412">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="МКХ-11">
 <title>Довідник МКХ-11</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +25,8 @@
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{max-width:100%}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
@@ -138,7 +146,7 @@ ul.plain{margin:0;padding-left:20px;display:grid;gap:4px}
 .tf input,.tf select{font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
 .tf input{flex:1 1 220px}
 .foot{max-width:1320px;margin:0 auto;padding-block:0 40px;color:var(--muted);font-size:13px;line-height:1.5}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;z-index:50}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;z-index:50}
 .load{padding:40px 0;color:var(--muted)}
 @media(max-width:1000px){.hin{grid-template-columns:minmax(0,1fr) auto}.sbox{grid-column:1/-1;grid-row:2}.scopes{grid-column:1/-1;grid-row:3}}
 @media(max-width:860px){
@@ -151,7 +159,7 @@ body.searching .main{display:none}
 .scopes .hint{display:none}
 }
 @media(max-width:640px){
-.brand b{font-size:19px}.brand span{display:none}
+.brand{display:none}nav.views{grid-column:1/-1}
 .xw{grid-template-columns:minmax(0,1fr)}
 .whead{display:none}
 .wrow{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;background:var(--soft)}
@@ -162,6 +170,62 @@ table{font-size:13px}th,td{padding:6px 4px}
 .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;white-space:normal}.stack td::before{content:attr(data-l);color:var(--muted);font:500 12px Inter,sans-serif}
 }
 @media(prefers-reduced-motion:no-preference){.item,.chip,.ib{transition:background .12s,border-color .12s}}
+nav.views{overflow-x:auto;scrollbar-width:none}
+.inst{border:0;background:var(--i11);color:#fff;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ib.txt{width:auto;padding:0 12px;font-size:13px;font-weight:600;gap:6px;grid-auto-flow:column}
+.ib.txt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ib.txt[aria-pressed=true] svg{fill:none;stroke:currentColor}
+.bld{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:16px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.bh{font:700 14px Manrope,sans-serif;margin:0 0 8px;color:var(--muted)}
+.opts{display:grid;gap:2px;max-height:330px;overflow:auto;padding-right:4px}
+.opt{display:grid;grid-template-columns:20px auto minmax(0,1fr);gap:8px;align-items:start;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14.5px;line-height:1.35}
+.opt:hover{background:var(--soft)}
+.opt input{margin:2px 0 0;width:18px;height:18px;accent-color:var(--i11)}
+.opt .code{font-size:13px;color:var(--i11);white-space:nowrap;padding-top:1px}
+.bout{background:var(--soft);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.bout .lbl{display:block;font-size:13px;color:var(--muted)}
+.bout #b-code{font-size:clamp(20px,2.6vw,26px);color:var(--i11);overflow-wrap:anywhere}
+.bout p{margin:0}
+.brow{display:flex;flex-wrap:wrap;gap:8px}
+.src{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.src a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;line-height:1.35}
+.src a:hover{border-color:var(--i10)}
+.src a small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:4px}
+.symwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.sgroup{margin-bottom:16px}
+.sgroup h3{font:700 14px Manrope,sans-serif;margin:0 0 8px;color:var(--muted)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.symres{position:sticky;top:150px}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.res li{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.res a{text-decoration:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:baseline}
+.res .code{color:var(--i11);font-size:13px}
+.res .nm{font-weight:600;line-height:1.3}
+.res .sc{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--soft);overflow:hidden}
+.res .bar i{display:block;height:100%;background:var(--dsm)}
+.res .mt{grid-column:1/-1;font-size:13px;color:var(--muted);line-height:1.4}
+.res .ra{display:flex;justify-content:flex-end;margin-top:6px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.cmpwrap{overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px}
+.cmpg{display:grid;grid-template-columns:repeat(var(--n),minmax(260px,1fr));gap:0 16px}
+.cmpg>div{scroll-snap-align:start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.45}
+.cmpg>.rt{grid-column:1/-1;font:700 15px Manrope,sans-serif;padding:16px 0 4px;border-bottom:0;position:sticky;left:0}
+.cmpg ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.cmpg .hd2 .code{display:block;color:var(--i11);font-size:20px}
+.cmpg .hd2 a{font:800 18px/1.2 Manrope,sans-serif;text-decoration:none}
+.cmpg .hd2 button{margin-top:8px}
+.cmpg .c10,.cmpg .cds{font-size:13px}
+.pairs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tray{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:calc(100vw - 32px)}
+.tray .codes{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tray a{background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;white-space:nowrap}
+.tray button{border:0;background:none;color:var(--bg);font-size:20px;width:36px;height:36px;cursor:pointer}
+@media(max-width:860px){.symwrap{grid-template-columns:minmax(0,1fr)}.symres{position:static}.cmpg{grid-template-columns:repeat(var(--n),minmax(78vw,1fr))}}
 </style>
 </head>
 <body>
@@ -171,7 +235,7 @@ table{font-size:13px}th,td{padding:6px 4px}
   <div class="hin">
     <a class="brand" href="#"><b>Довідник МКХ-11</b><span>Психіатричні нозології українською</span></a>
     <div class="sbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Код або назва: F32, 6B41, ПТСР, borderline…" aria-label="Пошук діагнозу"><button class="clr" id="clr" aria-label="Очистити" hidden>×</button></div>
-    <nav class="views"><a href="#" id="nv-home">Довідник</a><a href="#table" id="nv-table">Таблиця</a></nav>
+    <nav class="views"><a href="#" id="nv-home" data-v="home">Довідник</a><a href="#symptoms" data-v="symptoms">Симптоми</a><a href="#compare" data-v="compare">Порівняння</a><a href="#table" id="nv-table" data-v="table">Таблиця</a><button class="inst" id="inst" hidden>Встановити</button></nav>
     <div class="scopes" role="group" aria-label="Шукати в класифікації">
       <button data-s="all" aria-pressed="true">Усі</button>
       <button data-s="i11" aria-pressed="false">МКХ-11</button>
@@ -195,8 +259,9 @@ table{font-size:13px}th,td{padding:6px 4px}
 </div>
 
 <footer class="foot pad">
-  <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
+  <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. </p><p>Працює без інтернету: відкрийте сайт один раз з мережею, і він збережеться на пристрої. На Android натисніть «Встановити» в шапці або «Додати на головний екран» у меню браузера; на iPhone у Safari: «Поділитися» → «На початковий екран».</p><p>Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
 </footer>
+<div class="tray" id="tray" hidden><span class="codes"></span><a href="#compare">Порівняти</a><button aria-label="Очистити порівняння">×</button></div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -307,16 +372,20 @@ function renderDetail(e){
   <div class="dh"><div><span class="big code">${esc(e.c)}</span><h1>${esc(e.n)}</h1><p class="en">${esc(e.en)}</p>
   <div class="meta"><button class="pill" data-blk="${bid}">${esc(bcode)} ${esc(bname)}</button>${e.new?'<span class="pill new">Нове в МКХ-11</span>':""}</div></div>
   <div class="acts"><button class="ib" id="fav" aria-pressed="${fav}" title="${fav?"Прибрати з обраного":"Додати в обране"}" aria-label="Обране"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
-  <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div></div>
+  <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+  <button class="ib txt" data-cmp="${esc(e.c)}" aria-pressed="${cmp.includes(e.c)}" title="Додати до порівняння"><svg viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6z"/></svg>Порівняти</button></div></div>
   <div class="xw">${xs("x11","МКХ-11",[[e.c,e.n]],e.sub?`<small class="lb">${e.sub.length} підкодів</small>`:"")}${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>
   <section class="s"><h2>Опис</h2><p>${esc(e.d)}</p></section>
   ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
   ${e.sub&&e.sub.length?`<section class="s"><h2>Підтипи та коди <small>Натисніть рядок, щоб скопіювати</small></h2><div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
   ${e.q&&e.q.length?`<section class="s"><h2>Кваліфікатори та специфікатори</h2><ul class="plain">${e.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
   ${e.dd&&e.dd.length?`<section class="s"><h2>Диференційна діагностика</h2><div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div></section>`:""}
+  ${builderHTML(e)}
   ${e.ch?`<section class="s"><h2>Що змінилося порівняно з МКХ-10</h2><p class="chg">${esc(e.ch)}</p></section>`:""}
+  ${sourcesHTML(e)}
   </div>`;
   $("#back").onclick=()=>{location.hash="";};
+  initBuilder(e);
 }
 
 function renderHome(){
@@ -345,13 +414,14 @@ function renderTable(){
 
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
-  $("#nv-home").toggleAttribute("aria-current",h!=="table");$("#nv-table").toggleAttribute("aria-current",h==="table");
+  const view=["table","symptoms","compare"].includes(h)?h:h?"detail":"home";
+  document.querySelectorAll("nav.views a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===view||(view==="detail"&&a.dataset.v==="home")?"page":"false"));
+  if(view==="symptoms"||view==="compare"){cur=null;document.body.classList.add("detail");document.title=(view==="symptoms"?"Симптоми":"Порівняння")+" | Довідник МКХ-11";view==="symptoms"?renderSymptoms():renderCompare();window.scrollTo(0,0);renderList();return}
   if(h==="table"){cur=null;document.body.classList.remove("detail");renderTable()}
   else if(h){const e=BY[h.replace(/-/g,".")]||resolve(h.replace(/-/g,"."));
     if(e){cur=e;document.body.classList.add("detail");renderDetail(e);recent=[e.c,...recent.filter(c=>c!==e.c)].slice(0,20);store.set("recent",recent);document.title=e.c+" "+e.n;window.scrollTo(0,0)}
     else{cur=null;renderHome()}}
   else{cur=null;document.body.classList.remove("detail");document.title="Довідник МКХ-11";renderHome()}
-  $("#nv-home").setAttribute("aria-current",h!=="table"?"page":"false");$("#nv-table").setAttribute("aria-current",h==="table"?"page":"false");
   renderList();
 }
 
@@ -381,6 +451,121 @@ $("#q").addEventListener("keydown",ev=>{if(ev.key==="Enter"){const a=document.qu
 $("#clr").onclick=()=>{setQ("");$("#q").focus()};
 $("#list").addEventListener("click",ev=>{const a=ev.target.closest("a.item");if(a&&matchMedia("(max-width:860px)").matches&&$("#q").value){$("#q").value="";$("#clr").hidden=true;document.body.classList.remove("searching")}});
 document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===scope));
+/* ---------- Порівняння ---------- */
+let cmp=store.get("cmp",[]);
+function setCmp(list){cmp=list.slice(0,3);store.set("cmp",cmp);updTray();document.querySelectorAll("[data-cmp]").forEach(b=>b.setAttribute("aria-pressed",cmp.includes(b.dataset.cmp)))}
+function toggleCmp(c){if(cmp.includes(c)){setCmp(cmp.filter(x=>x!==c));toast("Прибрано з порівняння")}else{let l=[...cmp,c];if(l.length>3){l=l.slice(1);toast("Можна порівнювати до 3 діагнозів, найстаріший замінено")}else toast("Додано до порівняння");setCmp(l)}if(location.hash==="#compare")renderCompare()}
+function updTray(){const t=$("#tray");if(!t)return;const show=cmp.length>0&&location.hash!=="#compare";t.hidden=!show;if(show){t.querySelector(".codes").textContent="Порівняння: "+cmp.join(", ");t.querySelector("a").textContent=cmp.length>1?`Порівняти (${cmp.length})`:"Відкрити"}}
+const PAIRS=[["6A61","6A71"],["6B40","6B41"],["6D11.5","6B41"],["6A20","6A21"],["6A60","6A61"],["6B00","6B01"],["6C20","6B23"],["6A02","6A05"]];
+function renderCompare(){
+  const es=cmp.map(c=>BY[c]).filter(Boolean);
+  const pairs=`<div class="pairs">${PAIRS.map(p=>`<button class="chip" data-pair="${p.join(",")}"><span class="code c11">${p[0]}</span> і <span class="code c11">${p[1]}</span> ${esc(BY[p[0]]?.n.split(",")[0]||"")} / ${esc(BY[p[1]]?.n.split(",")[0]||"")}</button>`).join("")}</div>`;
+  if(!es.length){$("#main").innerHTML=`<div class="card"><h1>Порівняння діагнозів</h1><p class="lead">Додайте 2–3 діагнози кнопкою «Порівняти» в картці, і тут вони стануть поруч: опис, вимоги, коди, диференційна діагностика. Або почніть з типових пар:</p>${pairs}</div>`;return}
+  const n=es.length,col=f=>es.map(f).join("");
+  const li=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<span class="lb">—</span>';
+  const codes=(a,cl)=>a&&a.length?`<ul>${a.map(([c,l])=>`<li><span class="code ${cl}">${esc(c)}</span> ${esc(l)}</li>`).join("")}</ul>`:'<span class="lb">—</span>';
+  $("#main").innerHTML=`<div class="card"><h1>Порівняння діагнозів</h1><p class="lead">${n<2?"Додайте ще один діагноз кнопкою «Порівняти» в картці або оберіть пару нижче.":"Ключові відмінності зручно читати по рядках."}</p>
+  <div class="brow"><button class="btn" id="cmpclear">Очистити порівняння</button></div>
+  <div class="cmpwrap"><div class="cmpg" style="--n:${n}">
+  ${col(e=>`<div class="hd2"><span class="code">${esc(e.c)}</span><a href="#${hid(e.c)}">${esc(e.n)}</a><br><button class="btn" data-cmp="${esc(e.c)}" aria-pressed="true">Прибрати</button></div>`)}
+  <div class="rt">Опис</div>${col(e=>`<div>${esc(e.d)}</div>`)}
+  <div class="rt">Основні діагностичні вимоги</div>${col(e=>`<div>${li(e.r)}</div>`)}
+  <div class="rt">Кваліфікатори</div>${col(e=>`<div>${li(e.q)}</div>`)}
+  <div class="rt">МКХ-10</div>${col(e=>`<div>${codes(e.i10,"c10")}</div>`)}
+  <div class="rt">DSM-5-TR</div>${col(e=>`<div>${codes(e.dsm,"cds")}</div>`)}
+  <div class="rt">Диференційна діагностика</div>${col(e=>`<div>${codes((e.dd||[]),"c11")}</div>`)}
+  <div class="rt">Що змінилося порівняно з МКХ-10</div>${col(e=>`<div>${esc(e.ch||"—")}</div>`)}
+  </div></div>${n<2?pairs:""}</div>`;
+}
+
+/* ---------- Помічник диференційної діагностики ---------- */
+const SYM=[
+["Настрій",[["Пригнічений настрій ≥2 тижнів","6A70 6A71 6A72 6A73 6A60 6A61 6A21 6B43 6E62 6E20"],["Втрата інтересу чи задоволення","6A70 6A71 6A72 6A60 6A61 6A20 6B42"],["Безнадія, нікчемність, надмірна провина","6A70 6A71 6A72 6B41"],["Думки про смерть, самоушкодження","6A70 6A71 6A60 6D11.5 6B41 6B42"],["Піднесений чи експансивний настрій","6A60 6A61 6A62 6A21 6E62"],["Знижена потреба у сні з підвищеною енергією","6A60 6A61"],["Хронічні коливання настрою роками","6A62 6A72 6D11.5"],["Дратівливість, спалахи гніву","6C90 6C73 6A60 6B00 6B41 6D11.5 GA34.41 6A05"],["Симптоми прив'язані до менструального циклу","GA34.41"]]],
+["Тривога і страх",[["Постійне хвилювання з багатьох приводів","6B00 6A73"],["Раптові напади паніки","6B01 6B02 6B03 6B04 6E63"],["Страх місць, звідки важко втекти","6B02 6B01"],["Страх конкретного об'єкта чи ситуації","6B03"],["Страх оцінки інших у соціальних ситуаціях","6B04 6B21 6B22"],["Страх розлуки з близькими","6B05"],["Страх мати тяжку хворобу","6B23 6C20"],["Тремор, тахікардія, пітливість","6B00 6B01 6E63 6C40.4"]]],
+["Нав'язливості",[["Нав'язливі думки, образи, імпульси","6B20"],["Ритуали, перевірки, миття","6B20 6B21 6B22"],["Стурбованість уявним дефектом зовнішності","6B21 6B80"],["Переконання, що від тіла йде запах","6B22"],["Накопичення речей, неможливість викинути","6B24"],["Виривання волосся, зчісування шкіри","6B25 6A06"]]],
+["Стрес і травма",[["Надзвичайно загрозлива подія в анамнезі","6B40 6B41 QE84"],["Тривала або повторювана травма (полон, насильство)","6B41"],["Флешбеки, кошмари","6B40 6B41"],["Уникнення нагадувань про подію","6B40 6B41 6B02 6B03"],["Гіперпильність, посилена реакція переляку","6B40 6B41"],["Стійкі негативні переконання про себе, труднощі близькості","6B41 6D11.5 6D10"],["Смерть близької людини ≥6 місяців тому","6B42 6B43"],["Поглиненість недавнім стресором","6B43"],["Симптоми почалися години-дні тому після події","QE84 6A23"]]],
+["Психоз",[["Марення","6A20 6A21 6A23 6A24 6E61 6C40.6 6A60 6A70 6E21"],["Галюцинації","6A20 6A21 6A23 6E61 6C40.6 6C40.5 6D82 6D70 6E21"],["Дезорганізоване мислення чи мовлення","6A20 6A21 6A23 6A60"],["Переживання впливу, вкладання думок","6A20 6A21"],["Негативні симптоми: апатія, бідність мовлення","6A20 6A22"],["Ексцентричність, магічне мислення без психозу","6A22"],["Швидко мінливі симптоми, гострий початок","6A23 6D70"],["Ступор, мутизм, застигання","6A40 6A41 6E69 6A20"]]],
+["Когніція і свідомість",[["Гостра сплутаність, коливання свідомості","6D70 6C40.5 6D82"],["Прогресуюче погіршення пам'яті","6D80 6D81 6D71 6D72 6D84"],["Знижена когніція без втрати незалежності","6D71"],["Зміна особистості та поведінки в зрілому віці","6D83 6E68"],["Зорові галюцинації з паркінсонізмом","6D82"],["Тривале вживання алкоголю з порушенням пам'яті","6D72 6D84"]]],
+["Дисоціація і тіло",[["Провали в пам'яті на особисті події","6B61 6B64"],["Відчуття нереальності себе чи світу","6B66 6B01 6B40"],["Окремі стани особистості, «інші я»","6B64 6B65 6B63"],["Неврологічні симптоми без органічної причини","6B60 6C20 6D50"],["Множинні тілесні скарги з надмірною увагою до них","6C20 6B23"],["Навмисне вигадування симптомів","6D50 6D51"]]],
+["Харчування і сон",[["Низька маса тіла, обмеження їжі","6B80 6B83"],["Переїдання з втратою контролю","6B81 6B82"],["Блювання чи проносні для контролю ваги","6B81 6B80"],["Вибіркове харчування без стурбованості вагою","6B83 6A02"],["Безсоння","7A00 7A01 6A70 6B00 6B40"]]],
+["Речовини і поведінка",[["Втрата контролю над вживанням алкоголю","6C40.2 6C40.1"],["Синдром відміни після припинення вживання","6C40.4 6C43.2 6C44.2 6C40.2"],["Вживання опіоїдів","6C43.2"],["Вживання стимуляторів чи кокаїну","6C46.2 6C45.2"],["Вживання канабісу","6C41.2"],["Азартні ігри, ставки","6C50"],["Надмірна гра у відеоігри","6C51"],["Імпульсивна агресія, вибухи","6C73 6C91 6D10"],["Підпали чи крадіжки без мотиву","6C70 6C71"],["Неконтрольована сексуальна поведінка","6C72"]]],
+["Розвиток і дитячий вік",[["Неуважність, відволікуваність","6A05 6B00 6A70"],["Гіперактивність, імпульсивність","6A05 6A60"],["Труднощі соціальної комунікації","6A02 6A01 6B04 6A22"],["Обмежені інтереси, стереотипії","6A02 6A06"],["Затримка мовлення","6A01 6A02 6A00"],["Труднощі навчання при нормальному інтелекті","6A03 6A05"],["Знижений інтелект і адаптація","6A00"],["Тики","8A05.00"],["Зухвалість, протестна поведінка","6C90 6C91"],["Порушення прав інших, жорстокість","6C91"],["Не говорить у певних ситуаціях","6B06"],["Нетримання сечі чи калу","6C00 6C01"],["Тяжка занедбаність у ранньому дитинстві","6B44 6B45"]]],
+["Особистість, сексуальність, гендер",[["Стійкі проблеми в стосунках і самооцінці ≥2 років","6D10 6D11 6D11.5"],["Страх покинутості, нестабільні стосунки","6D11.5"],["Хронічне відчуття порожнечі","6D11.5 6B41"],["Невідповідність переживаного гендеру і статі","HA60 HA61"],["Атиповий сексуальний потяг","6D30 6D31 6D32 6D33 6D34 6D35 6D36"]]]];
+let symSel=new Set(store.get("sym",[]));
+function renderSymptoms(){
+  let i=0;
+  $("#main").innerHTML=`<div class="card"><h1>Помічник диференційної діагностики</h1><p class="lead">Позначте наявні ознаки. Праворуч з'являться категорії МКХ-11, яким вони відповідають, від найбільшого збігу. Це орієнтир для диференційної діагностики, а не діагноз.</p>
+  <div class="symwrap"><div>${SYM.map(([g,items])=>`<div class="sgroup"><h3>${esc(g)}</h3><div class="chips">${items.map(([l])=>{const k=i++;return `<button class="chip" data-sym="${k}" aria-pressed="${symSel.has(k)}">${esc(l)}</button>`}).join("")}</div></div>`).join("")}</div>
+  <div class="symres" id="symres"></div></div></div>`;
+  drawSym();
+}
+function drawSym(){
+  const flat=SYM.flatMap(g=>g[1]);const tally=new Map();
+  for(const k of symSel){const s=flat[k];if(!s)continue;for(const c of s[1].split(" ")){const e=BY[c];if(!e)continue;if(!tally.has(e))tally.set(e,[]);tally.get(e).push(s[0])}}
+  const n=symSel.size;const rows=[...tally].sort((a,b)=>b[1].length-a[1].length||a[0].c.localeCompare(b[0].c)).slice(0,15);
+  $("#symres").innerHTML=`<div class="brow" style="justify-content:space-between;align-items:center;margin-bottom:10px"><b>${n?`Обрано ознак: ${n}`:"Оберіть хоча б одну ознаку"}</b>${n?'<button class="btn" id="symclear">Скинути</button>':""}</div>
+  ${rows.length?`<ul class="res">${rows.map(([e,m])=>`<li><a href="#${hid(e.c)}"><span class="code">${esc(e.c)}</span><span class="nm">${esc(e.n)}</span><span class="sc">${m.length} з ${n}</span><span class="bar"><i style="width:${Math.round(m.length/n*100)}%"></i></span><span class="mt">${esc(m.join("; "))}</span></a><div class="ra"><button class="btn" data-cmp="${esc(e.c)}" aria-pressed="${cmp.includes(e.c)}">${cmp.includes(e.c)?"У порівнянні":"Порівняти"}</button></div></li>`).join("")}</ul><p class="note">Перевірте повні діагностичні вимоги в картці: збіг ознак не замінює клінічної оцінки, тривалості та критеріїв виключення.</p>`:`<p class="note">Наприклад, оберіть «Пригнічений настрій» і «Піднесений настрій», щоб побачити розлади біполярного спектра.</p>`}`;
+}
+
+/* ---------- Конструктор коду ---------- */
+const QUAL=[["6A80",["6A60","6A61","6A70","6A71"],"Прояви та перебіг (6A80)"],["6A25",["6A20","6A21","6A23","6A24"],"Симптоматичні прояви (6A25)"],["6D11",["6D10"],"Домени рис особистості (6D11)"],["6D86",["6D80","6D81","6D82","6D83","6D84"],"Поведінкові та психологічні порушення (6D86)"]];
+const lf=s=>s?s[0].toLowerCase()+s.slice(1):s;
+function subOpts(e){const out=[];for(const [c,l] of e.sub||[]){if(!c.startsWith(e.c))continue;let lab=l;if(l.startsWith("…")){const p=[...out].reverse().find(x=>c.startsWith(x[0])&&c!==x[0]);lab=(p?p[1]+", ":"")+l.slice(1).trim()}out.push([c,lab])}return out}
+function builderHTML(e){
+  if(["6A80","6A25","6D86"].includes(e.c))return"";
+  const subs=subOpts(e),q=QUAL.find(x=>x[1].includes(e.c));
+  if(!subs.length&&!q)return"";
+  const qs=q?(BY[q[0]].sub||[]):[];
+  return `<section class="s"><h2>Конструктор коду <small>Оберіть уточнення для документації</small></h2><div class="bld" id="bld"><div class="bgrid">
+  ${subs.length?`<div><h3 class="bh">Підтип, епізод, тяжкість</h3><div class="opts"><label class="opt"><input type="radio" name="bsub" value="" checked><span class="code">${esc(e.c)}</span><span>Без уточнення</span></label>${subs.map(([c,l])=>`<label class="opt"><input type="radio" name="bsub" value="${esc(c)}" data-l="${esc(l)}"><span class="code">${esc(c)}</span><span>${esc(l)}</span></label>`).join("")}</div></div>`:""}
+  ${q?`<div><h3 class="bh">${esc(q[2])}</h3><div class="opts">${qs.map(([c,l])=>`<label class="opt"><input type="checkbox" name="bq" value="${esc(c)}" data-l="${esc(l)}"><span class="code">${esc(c)}</span><span>${esc(l)}</span></label>`).join("")}</div></div>`:""}
+  </div><div class="bout"><div><span class="lbl">Код МКХ-11</span><b class="code" id="b-code"></b></div><div><span class="lbl">Формулювання діагнозу</span><p id="b-text"></p></div><div class="brow"><button class="btn pri" id="b-cc">Копіювати код</button><button class="btn" id="b-ct">Копіювати формулювання</button></div></div>
+  <p class="note" style="margin:0">Додаткові коди об'єднуються в кластер через «/», як у МКХ-11. Перевірте правила кодування вашого закладу.</p></div></section>`;
+}
+function initBuilder(e){
+  const b=$("#bld");if(!b)return;
+  const upd=()=>{const s=b.querySelector("input[name=bsub]:checked");const qs=[...b.querySelectorAll("input[name=bq]:checked")];
+    const code=[(s&&s.value)||e.c,...qs.map(x=>x.value)].join("/");
+    let txt=e.n;const sl=s&&s.value?s.dataset.l:"";
+    if(sl){const first=e.n.split(/[ ,]/)[0].toLowerCase();txt=sl.toLowerCase().startsWith(first)?sl:e.n+", "+lf(sl)}
+    if(qs.length)txt+="; "+qs.map(x=>lf(x.dataset.l.split(":")[0])).join("; ");
+    $("#b-code").textContent=code;$("#b-text").textContent=txt+" ("+code+")"};
+  b.addEventListener("change",upd);upd();
+  $("#b-cc").onclick=()=>copy($("#b-code").textContent);
+  $("#b-ct").onclick=()=>copy($("#b-text").textContent);
+}
+
+/* ---------- Джерела ---------- */
+const MOZ=[["депресія",/^6A7[0-3]/],["біполярний",/^6A6/],["психотичн",/^6A2/],["стрес",/^(6B4[0-3]|QE84)/],["тривожн",/^6B0[0-4]/],["алкоголь",/^6C40/],["опіоїд",/^6C43/],["гіперактивн",/^6A05/],["аутизм",/^6A02/],["деменція",/^(6D8|6D71)/],["тютюн",/^6C4A/]];
+function sourcesHTML(e){
+  const m=MOZ.find(x=>x[1].test(e.c));
+  const moz=m?`<a href="https://www.dec.gov.ua/?s=${encodeURIComponent(m[0])}" target="_blank" rel="noopener">Клінічні настанови і протоколи МОЗ<small>Пошук «${esc(m[0])}» у реєстрі ДЕЦ МОЗ. Чинні протоколи переважно ще кодовані за МКХ-10: ${esc((e.i10||[]).slice(0,3).map(x=>x[0]).join(", "))}</small></a>`:`<a href="https://moz.gov.ua/uk/categories/psihichne-zdorovja" target="_blank" rel="noopener">МОЗ України: психічне здоров'я<small>Новини, накази і нормативні документи МОЗ щодо психіатричної допомоги</small></a>`;
+  return `<section class="s"><h2>Джерела</h2><div class="src">
+  <a href="https://icd.who.int/browse/2024-01/mms/en" target="_blank" rel="noopener" data-copycode="${esc(e.c)}">Браузер МКХ-11 ВООЗ<small>Офіційна класифікація. Код ${esc(e.c)} скопіюється, вставте його в пошук браузера</small></a>
+  <a href="https://www.who.int/publications/i/item/9789240077263" target="_blank" rel="noopener">CDDR ВООЗ, 2024<small>Clinical descriptions and diagnostic requirements for ICD-11: повний текст англійською</small></a>
+  ${moz}</div></section>`;
+}
+
+/* ---------- Обробники ---------- */
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-cmp],[data-pair],[data-sym],#cmpclear,#symclear,[data-copycode],#tray button");if(!t)return;
+  if(t.dataset.copycode){try{navigator.clipboard.writeText(t.dataset.copycode);toast("Код "+t.dataset.copycode+" скопійовано")}catch(e){}return}
+  if(t.dataset.cmp){toggleCmp(t.dataset.cmp);if(location.hash==="#symptoms")drawSym()}
+  else if(t.dataset.pair){setCmp(t.dataset.pair.split(","));renderCompare()}
+  else if(t.dataset.sym){const k=+t.dataset.sym;symSel.has(k)?symSel.delete(k):symSel.add(k);store.set("sym",[...symSel]);t.setAttribute("aria-pressed",symSel.has(k));drawSym()}
+  else if(t.id==="cmpclear"){setCmp([]);renderCompare()}
+  else if(t.id==="symclear"){symSel.clear();store.set("sym",[]);renderSymptoms()}
+  else if(t.closest("#tray")){setCmp([])}
+});
+window.addEventListener("hashchange",updTray);updTray();
+
+/* ---------- Офлайн і встановлення ---------- */
+let deferInst=null;
+window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();deferInst=ev;$("#inst").hidden=false});
+$("#inst").onclick=async()=>{if(!deferInst)return;deferInst.prompt();try{await deferInst.userChoice}catch(e){}deferInst=null;$("#inst").hidden=true};
+if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{if(!store.get("offline",0)){store.set("offline",1);setTimeout(()=>toast("Довідник збережено для роботи без інтернету"),1500)}}).catch(()=>{});
+}
 window.addEventListener("hashchange",route);
 
 (async()=>{
