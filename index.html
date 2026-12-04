@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Український довідник психіатричних діагнозів МКХ-11 з відповідниками МКХ-10 і DSM-5-TR">
+<title>Довідник МКХ-11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+/* VOICE work: a clinician's desk reference, dense and exact
+   IDEA a printed classification manual with coloured code tabs: one colour per classification system
+   PICTURE the three-column crosswalk (МКХ-10 / МКХ-11 / DSM-5-TR) on the home view and in every diagnosis card
+   COLOUR stone ground, white panels, black ink; brick = МКХ-11, ink blue = МКХ-10, bottle green = DSM-5-TR
+   TYPE Manrope 800 for titles, Inter for text, IBM Plex Mono for codes
+   LAYOUT laptop: sticky search band on top, index column left, diagnosis card right; phone: search, then list or card */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#161412,#eee9e2);--muted:light-dark(#5d574f,#a8a097);--line:light-dark(#d3cdc4,#3a3531);--soft:light-dark(#f3f1ed,#2a2622);--i11:light-dark(#b8321a,#f0765b);--i10:light-dark(#24588a,#86b6e6);--dsm:light-dark(#2c6a4c,#7cc79f);--hl:light-dark(#fde7a8,#5a4a12)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--ink);z-index:30}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.mono,.code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-weight:600;letter-spacing:0}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--bg)}
+.hin{max-width:1320px;margin:0 auto;padding-block:14px 12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 24px;align-items:center}
+.brand{display:flex;flex-direction:column;line-height:1.1;text-decoration:none}
+.brand b{font:800 22px/1.05 Manrope,sans-serif;letter-spacing:-.02em}
+.brand span{font-size:13px;opacity:.7}
+.sbox{position:relative}
+.sbox input{width:100%;font:500 17px Inter,sans-serif;padding:12px 44px 12px 16px;border-radius:10px;border:2px solid transparent;background:var(--bg);color:var(--ink);outline:none}
+.sbox input:focus{border-color:var(--i11)}
+.sbox .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-size:22px;line-height:1}
+.scopes{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.scopes button{border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);background:none;color:var(--bg);padding:4px 12px;border-radius:99px;font-size:13px;cursor:pointer;min-height:32px}
+.scopes button[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.scopes .hint{font-size:13px;opacity:.65;margin-left:6px}
+nav.views{display:flex;gap:4px}
+nav.views a{text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav.views a[aria-current=page]{background:color-mix(in srgb,var(--bg) 16%,transparent)}
+.app{max-width:1320px;margin:0 auto;padding-block:24px 48px;display:grid;grid-template-columns:minmax(290px,370px) minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 132px);max-height:calc(100svh - 150px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tabs{display:flex;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2}
+.tabs button{flex:1;border:0;background:none;padding:12px 6px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--i11)}
+.list{list-style:none;margin:0;padding:6px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;padding:9px 10px;border-radius:8px;text-decoration:none;cursor:pointer}
+.item:hover,.item:focus-visible{background:var(--soft);outline:none}
+.item.on{background:color-mix(in srgb,var(--i11) 12%,var(--panel))}
+.item .code{font-size:13px;color:var(--i11);padding-top:2px;white-space:nowrap}
+.item .nm{font-size:15px;line-height:1.3}
+.item .via{grid-column:2;font-size:13px;color:var(--muted);line-height:1.35}
+.via .code{font-size:12px}
+.c10{color:var(--i10)!important}.cds{color:var(--dsm)!important}.c11{color:var(--i11)!important}
+mark{background:var(--hl);color:inherit;border-radius:2px}
+details.blk{border-bottom:1px solid var(--line)}
+details.blk:last-child{border-bottom:0}
+details.blk summary{list-style:none;cursor:pointer;padding:11px 14px;display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;gap:8px;align-items:baseline;font-weight:600;font-size:14.5px;line-height:1.3}
+details.blk summary::-webkit-details-marker{display:none}
+details.blk summary .code{color:var(--muted);font-size:12px}
+details.blk summary .n{color:var(--muted);font-weight:500;font-size:13px}
+details.blk[open] summary{background:var(--soft)}
+.empty{padding:20px 16px;color:var(--muted);font-size:15px}
+.main{min-height:60vh}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,36px)}
+.back{display:none;margin-bottom:12px;border:0;background:none;font-weight:600;color:var(--i11);padding:8px 0;cursor:pointer}
+.dh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:start}
+.dh .big{font-size:clamp(28px,4vw,40px);color:var(--i11);line-height:1;display:block;margin-bottom:10px}
+h1{font:800 clamp(26px,3.4vw,40px)/1.08 Manrope,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.en{color:var(--muted);font-size:15px;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--muted);background:none;cursor:pointer}
+.pill.new{background:var(--i11);border-color:var(--i11);color:#fff;font-weight:600}
+.acts{display:flex;gap:6px}
+.ib{width:44px;height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;cursor:pointer;display:grid;place-items:center}
+.ib:hover{background:var(--soft)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.ib[aria-pressed=true] svg{fill:var(--i11);stroke:var(--i11)}
+.xw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 8px}
+.xc{border-radius:10px;padding:12px 14px;background:var(--soft);border-top:4px solid}
+.xc h3{margin:0 0 8px;font:700 14px Manrope,sans-serif;display:flex;justify-content:space-between;gap:8px}
+.xc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.xc li{font-size:14px;line-height:1.3}
+.xc button.code{border:0;background:none;padding:0;cursor:pointer;font-size:13.5px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.xc .lb{display:block;color:var(--muted);font-size:13px}
+.x11{border-color:var(--i11)}.x10{border-color:var(--i10)}.xds{border-color:var(--dsm)}
+.x11 h3{color:var(--i11)}.x10 h3{color:var(--i10)}.xds h3{color:var(--dsm)}
+section.s{margin-top:28px}
+section.s h2{font:700 19px/1.25 Manrope,sans-serif;margin:0 0 10px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+section.s h2 small{font:500 13px Inter,sans-serif;color:var(--muted)}
+section.s p{margin:0;max-width:72ch}
+ol.req{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-width:80ch}
+ol.req li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:9px 12px;border-radius:8px;background:var(--soft);cursor:pointer;line-height:1.45;user-select:none}
+ol.req li .bx{width:20px;height:20px;border:2px solid var(--muted);border-radius:5px;margin-top:2px;display:grid;place-items:center}
+ol.req li.on{background:color-mix(in srgb,var(--dsm) 16%,var(--panel))}
+ol.req li.on .bx{background:var(--dsm);border-color:var(--dsm)}
+ol.req li.on .bx::after{content:"";width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+ol.req li.hd{background:none;cursor:default;padding-left:0;font-weight:600;grid-template-columns:minmax(0,1fr)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px}
+td.code{white-space:nowrap}
+tr.cp{cursor:pointer}
+tr.cp:hover{background:var(--soft)}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:4px}
+.dd{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.dd a,.dd span.x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14.5px;line-height:1.35}
+.dd a:hover{border-color:var(--i11)}
+.dd .code{color:var(--i11);font-size:13px;padding-top:1px}
+.dd span.x .code{color:var(--muted)}
+.chg{border-left:4px solid var(--i10);padding:10px 14px;background:color-mix(in srgb,var(--i10) 8%,var(--panel));border-radius:0 8px 8px 0;max-width:80ch}
+.home h1{font-size:clamp(28px,3.6vw,44px);max-width:20ch}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--ink)}
+.walk{margin:24px 0;display:grid;gap:8px}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr) 28px minmax(0,1fr);align-items:center;cursor:pointer;border-radius:10px}
+.wrow:hover .w11{border-color:var(--i11)}
+.wcell{padding:10px 12px;border-radius:10px;background:var(--soft);line-height:1.3;font-size:14px;border:2px solid transparent}
+.wcell .code{display:block;font-size:15px}
+.w11{background:var(--panel);border-color:var(--line)}
+.w11 b{font-weight:600}
+.arr{height:2px;background:var(--line);position:relative}
+.arr::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left-color:var(--line);border-right:0}
+.arr.l::after{right:auto;left:-1px;border-left:0;border-right:5px solid var(--line)}
+.whead{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr) 28px minmax(0,1fr);font:700 13px Manrope,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:24px 0}
+.stat{background:var(--soft);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:800 30px/1.1 Manrope,sans-serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.tf{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.tf input,.tf select{font:16px Inter,sans-serif;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.tf input{flex:1 1 220px}
+.foot{max-width:1320px;margin:0 auto;padding-block:0 40px;color:var(--muted);font-size:13px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;z-index:50}
+.load{padding:40px 0;color:var(--muted)}
+@media(max-width:1000px){.hin{grid-template-columns:minmax(0,1fr) auto}.sbox{grid-column:1/-1;grid-row:2}.scopes{grid-column:1/-1;grid-row:3}}
+@media(max-width:860px){
+.app{grid-template-columns:minmax(0,1fr);padding-block:14px 32px;gap:14px}
+.side{position:static;max-height:none}
+.main{order:-1;min-height:0}
+body.detail .side{display:none}
+body.searching .main{display:none}
+.back{display:inline-block}
+.scopes .hint{display:none}
+}
+@media(max-width:640px){
+.brand b{font-size:19px}.brand span{display:none}
+.xw{grid-template-columns:minmax(0,1fr)}
+.whead{display:none}
+.wrow{grid-template-columns:minmax(0,1fr);gap:4px;padding:8px;background:var(--soft)}
+.wrow .arr{display:none}
+.wcell{background:none;padding:2px 4px}
+.w11{background:var(--panel);padding:8px 10px}
+table{font-size:13px}th,td{padding:6px 4px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;white-space:normal}.stack td::before{content:attr(data-l);color:var(--muted);font:500 12px Inter,sans-serif}
+}
+@media(prefers-reduced-motion:no-preference){.item,.chip,.ib{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+
+
+<header class="pad">
+  <div class="hin">
+    <a class="brand" href="#"><b>Довідник МКХ-11</b><span>Психіатричні нозології українською</span></a>
+    <div class="sbox"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Код або назва: F32, 6B41, ПТСР, borderline…" aria-label="Пошук діагнозу"><button class="clr" id="clr" aria-label="Очистити" hidden>×</button></div>
+    <nav class="views"><a href="#" id="nv-home">Довідник</a><a href="#table" id="nv-table">Таблиця</a></nav>
+    <div class="scopes" role="group" aria-label="Шукати в класифікації">
+      <button data-s="all" aria-pressed="true">Усі</button>
+      <button data-s="i11" aria-pressed="false">МКХ-11</button>
+      <button data-s="i10" aria-pressed="false">МКХ-10</button>
+      <button data-s="dsm" aria-pressed="false">DSM-5-TR</button>
+      <span class="hint">Натисніть / для пошуку. Розкладку виправляємо самі: «а32» = F32</span>
+    </div>
+  </div>
+</header>
+
+<div class="app pad">
+  <aside class="side" id="side">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="blocks" aria-selected="true">Розділи</button>
+      <button role="tab" data-t="favs" aria-selected="false">Обране</button>
+      <button role="tab" data-t="recent" aria-selected="false">Нещодавні</button>
+    </div>
+    <div id="list"><p class="load">Завантаження бази діагнозів…</p></div>
+  </aside>
+  <main class="main" id="main"><p class="load" id="prog">Завантаження бази діагнозів…</p></main>
+</div>
+
+<footer class="foot pad">
+  <p>Неофіційний робочий довідник для фахівців. Описи та діагностичні вимоги наведено стисло, своїми словами, за «Clinical Descriptions and Diagnostic Requirements for ICD-11 Mental, Behavioural or Neurodevelopmental Disorders» (ВООЗ, 2024); це не дослівний офіційний переклад. Для DSM-5-TR наведено лише коди та назви, без тексту критеріїв (захищені авторським правом APA). Коди DSM-5-TR відповідають ICD-10-CM і можуть змінюватися щорічними оновленнями. Перед офіційним кодуванням звіряйтеся з <a href="https://icd.who.int/browse/2024-01/mms/en">браузером МКХ-11 ВООЗ</a>.</p>
+</footer>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const BLOCKS=[
+["neuro","6A0","Розлади нейророзвитку"],["psych","6A2","Шизофренія та інші первинні психотичні розлади"],["cat","6A4","Кататонія"],["mood","6A6–6A8","Розлади настрою"],["anx","6B0","Тривожні розлади та розлади, пов'язані зі страхом"],["ocd","6B2","Обсесивно-компульсивні та споріднені розлади"],["stress","6B4","Розлади, специфічно пов'язані зі стресом"],["diss","6B6","Дисоціативні розлади"],["eat","6B8","Розлади харчової поведінки"],["elim","6C0","Розлади екскреції"],["body","6C2","Розлади тілесного дистресу та тілесного переживання"],["sub","6C4","Розлади внаслідок вживання психоактивних речовин"],["addb","6C5","Розлади внаслідок адиктивної поведінки"],["imp","6C7","Розлади контролю імпульсів"],["disr","6C9","Деструктивна поведінка та дисоціальні розлади"],["pers","6D1","Розлади особистості та пов'язані риси"],["para","6D3","Парафільні розлади"],["fact","6D5","Штучні розлади"],["ncog","6D7–6D8","Нейрокогнітивні розлади"],["peri","6E2–6E4","Перинатальні розлади та психологічні чинники"],["sec","6E6","Вторинні психічні або поведінкові синдроми"],["other","7A, 8A, HA, GA, QE","Пов'язані рубрики інших глав"]];
+const BN=Object.fromEntries(BLOCKS.map(b=>[b[0],b]));
+const SYS={i11:["МКХ-11","c11"],i10:["МКХ-10","c10"],dsm:["DSM-5-TR","cds"]};
+const WALK=[["F43.1","6B41","F43.10"],["F60.31","6D11.5","F60.3"],["F45.0","6C20","F45.1"],["F84.5","6A02","F84.0"],["F31.8","6A61","F31.81"],["F64.0","HA60","F64.0"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("mkh11:"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("mkh11:"+k,JSON.stringify(v))}catch(e){}}};
+let DATA=[],BY={},SUB={},scope=store.get("scope","all"),tab="blocks",cur=null;
+let favs=store.get("favs",[]),recent=store.get("recent",[]);
+const LAY={"й":"q","ц":"w","у":"e","к":"r","е":"t","н":"y","г":"u","ш":"i","щ":"o","з":"p","ф":"a","і":"s","ы":"s","в":"d","а":"f","п":"g","р":"h","о":"j","л":"k","д":"l","я":"z","ч":"x","с":"c","м":"v","и":"b","т":"n","ь":"m","ю":".","б":","};
+const HOMO={"а":"a","в":"b","с":"c","е":"e","н":"h","к":"k","м":"m","о":"o","р":"p","т":"t","х":"x","і":"i"};
+const cn=s=>String(s).toUpperCase().replace(/[^0-9A-Z]/g,"");
+const nrm=s=>String(s).toLowerCase().replace(/[’ʼ`']/g,"'").replace(/ё/g,"е");
+const stem=w=>w.length>=7?w.slice(0,-2):w.length>=5?w.slice(0,-1):w;
+const isCode=q=>/^[a-zа-яіїєґ]{0,2}\d[0-9a-zа-яіїєґ.\-–]*$/i.test(q)&&q.length<=12;
+const hid=c=>c.replace(/\./g,"-");
+function variants(q){const l=q.toLowerCase();if(!/[а-яіїєґ]/.test(l))return[l];return[...new Set([[...l].map(ch=>LAY[ch]??ch).join(""),[...l].map(ch=>HOMO[ch]??ch).join("")])]}
+function parts(code){return String(code).split(/[–\/+ ,]+/).filter(p=>/\d/.test(p)&&/^[A-Z0-9][A-Z0-9.x]*$/i.test(p))}
+function resolve(code){return BY[code]||SUB[code]||DATA.find(e=>e.c.startsWith(code))||null}
+
+function prep(){
+  for(const e of DATA){
+    BY[e.c]=e;(e.sub||[]).forEach(s=>{if(!BY[s[0]])SUB[s[0]]=e});
+    e.k={i11:[[e.c,e.n],...(e.sub||[])],i10:e.i10||[],dsm:e.dsm||[]};
+    e.t={n:nrm(e.n),syn:nrm((e.syn||[]).join(" | ")),en:nrm(e.en),d:nrm(e.d),sub:(e.sub||[]).map(s=>nrm(s[1]))};
+  }
+}
+
+function codeScore(qn,code,sys){
+  let best=0;
+  for(const p of parts(code)){const n=cn(p);if(!n)continue;
+    let s=0;
+    if(n===qn)s=100;else if(n.startsWith(qn))s=85-Math.min(25,n.length-qn.length);
+    else if(qn.startsWith(n)&&n.length>=3)s=62;
+    else if(sys!=="i11"&&qn.length>3&&n.slice(0,3)===qn.slice(0,3))s=35;
+    best=Math.max(best,s)}
+  return best;
+}
+function search(q){
+  q=q.trim();if(!q)return[];
+  const out=[];
+  if(isCode(q)){
+    const vs=variants(q).map(cn).filter(Boolean);
+    for(const e of DATA){let best=null;
+      for(const sys of ["i11","i10","dsm"]){if(scope!=="all"&&scope!==sys)continue;
+        for(const [code,label] of e.k[sys])for(const v of vs){let s=codeScore(v,code,sys);if(s&&sys==="i11"&&code===e.c)s+=3;if(s&&(!best||s>best.s))best={s,sys,code,label}}}
+      if(best)out.push({e,...best})}
+  }
+  const words=nrm(q).split(/\s+/).filter(Boolean).map(stem);
+  if(!out.length||!isCode(q)){
+    const has=t=>words.every(w=>t.includes(w));
+    for(const e of DATA){let best=null;const put=(s,sys,code,label)=>{if(!best||s>best.s)best={s,sys,code,label}};
+      if(scope==="all"||scope==="i11"){
+        if(has(e.t.n))put(e.t.n.startsWith(words[0])?100:90,"i11",e.c,null);
+        else if(has(e.t.syn))put(70,"i11",e.c,(e.syn||[]).find(x=>nrm(x).includes(words[0]))||null);
+        else if(has(e.t.en))put(62,"i11",e.c,e.en);
+        else{const i=e.t.sub.findIndex(has);if(i>=0)put(50,"i11",e.sub[i][0],e.sub[i][1]);else if(has(e.t.d))put(15,"i11",e.c,null)}}
+      for(const sys of ["i10","dsm"]){if(scope!=="all"&&scope!==sys)continue;
+        for(const [code,label] of e.k[sys])if(has(nrm(label)))put(45,sys,code,label)}
+      if(best&&!out.some(o=>o.e===e))out.push({e,...best})}
+  }
+  return out.sort((a,b)=>b.s-a.s||a.e.c.localeCompare(b.e.c));
+}
+
+function hl(text,q){
+  const t=esc(text);if(!q)return t;
+  const ws=nrm(q).split(/\s+/).filter(w=>w.length>1).map(stem).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"));
+  if(!ws.length)return t;
+  try{return t.replace(new RegExp("("+ws.join("|")+")","gi"),"<mark>$1</mark>")}catch(e){return t}
+}
+function itemHTML(e,r,q){
+  let via="";
+  if(r&&(r.sys!=="i11"||r.code!==e.c||r.label)){const [nm,cl]=SYS[r.sys];via=`<span class="via">${nm} <span class="code ${cl}">${esc(r.code)}</span>${r.label?" "+hl(r.label,q):""}</span>`}
+  return `<li><a class="item${cur===e?" on":""}" href="#${hid(e.c)}"><span class="code">${esc(e.c)}</span><span class="nm">${hl(e.n,q)}</span>${via}</a></li>`;
+}
+
+function renderList(){
+  const q=$("#q").value;
+  document.body.classList.toggle("searching",!!q.trim());
+  $("#tabs").hidden=!!q.trim();
+  const L=$("#list");
+  if(q.trim()){
+    const r=search(q);
+    L.innerHTML=r.length?`<p class="empty" style="padding:10px 14px 0">Знайдено: ${r.length}</p><ul class="list">${r.slice(0,80).map(x=>itemHTML(x.e,x,isCode(q)?"":q)).join("")}</ul>`:`<p class="empty">Нічого не знайдено за «${esc(q)}». Спробуйте інший код або змініть класифікацію пошуку.</p>`;
+    return;
+  }
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
+  if(tab==="blocks"){
+    L.innerHTML=BLOCKS.map(([id,code,name])=>{const es=DATA.filter(e=>e.b===id);const open=cur&&cur.b===id;
+      return `<details class="blk"${open?" open":""}><summary><span class="code">${esc(code)}</span><span>${esc(name)}</span><span class="n">${es.length}</span></summary><ul class="list">${es.map(e=>itemHTML(e)).join("")}</ul></details>`}).join("");
+  }else{
+    const ids=tab==="favs"?favs:recent;const es=ids.map(c=>BY[c]).filter(Boolean);
+    L.innerHTML=es.length?`<ul class="list">${es.map(e=>itemHTML(e)).join("")}</ul>`:`<p class="empty">${tab==="favs"?"Тут з'являться діагнози, позначені зірочкою в картці.":"Тут з'являться діагнози, які ви відкривали."}</p>`;
+  }
+}
+
+function codeBtn(code){return parts(code).length?`<button class="code" data-find="${esc(code)}">${esc(code)}</button>`:`<span class="code">${esc(code)}</span>`}
+function renderDetail(e){
+  const fav=favs.includes(e.c);const [bid,bcode,bname]=BN[e.b];
+  const xs=(cls,h,arr,extra)=>`<div class="xc ${cls}"><h3><span>${h}</span>${extra||""}</h3><ul>${arr.length?arr.map(([c,l])=>`<li>${codeBtn(c)}<span class="lb">${esc(l)}</span></li>`).join(""):'<li class="lb">Немає відповідника</li>'}</ul></div>`;
+  let r=(e.r||[]).map(t=>/:$/.test(t)?`<li class="hd">${esc(t)}</li>`:`<li tabindex="0" role="checkbox" aria-checked="false"><span class="bx"></span><span>${esc(t)}</span></li>`).join("");
+  $("#main").innerHTML=`<div class="card"><button class="back" id="back">← До списку</button>
+  <div class="dh"><div><span class="big code">${esc(e.c)}</span><h1>${esc(e.n)}</h1><p class="en">${esc(e.en)}</p>
+  <div class="meta"><button class="pill" data-blk="${bid}">${esc(bcode)} ${esc(bname)}</button>${e.new?'<span class="pill new">Нове в МКХ-11</span>':""}</div></div>
+  <div class="acts"><button class="ib" id="fav" aria-pressed="${fav}" title="${fav?"Прибрати з обраного":"Додати в обране"}" aria-label="Обране"><svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></button>
+  <button class="ib" id="cpy" title="Копіювати код і назву" aria-label="Копіювати код"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div></div>
+  <div class="xw">${xs("x11","МКХ-11",[[e.c,e.n]],e.sub?`<small class="lb">${e.sub.length} підкодів</small>`:"")}${xs("x10","МКХ-10",e.i10||[])}${xs("xds","DSM-5-TR",e.dsm||[])}</div>
+  <section class="s"><h2>Опис</h2><p>${esc(e.d)}</p></section>
+  ${r?`<section class="s"><h2>Основні діагностичні вимоги <small id="cnt">Відмічайте наявні ознаки</small></h2><ol class="req" id="req">${r}</ol></section>`:""}
+  ${e.sub&&e.sub.length?`<section class="s"><h2>Підтипи та коди <small>Натисніть рядок, щоб скопіювати</small></h2><div class="scroll"><table><tbody>${e.sub.map(([c,l])=>`<tr class="cp" data-copy="${esc(c+" "+l)}"><td class="code c11">${esc(c)}</td><td>${esc(l)}</td></tr>`).join("")}</tbody></table></div></section>`:""}
+  ${e.q&&e.q.length?`<section class="s"><h2>Кваліфікатори та специфікатори</h2><ul class="plain">${e.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`:""}
+  ${e.dd&&e.dd.length?`<section class="s"><h2>Диференційна діагностика</h2><div class="dd">${e.dd.map(([c,t])=>{const t2=c!=="—"&&resolve(c);return t2&&t2!==e?`<a href="#${hid(t2.c)}"><span class="code">${esc(c)}</span><span>${esc(t)}</span></a>`:`<span class="x"><span class="code">${esc(c)}</span><span>${esc(t)}</span></span>`}).join("")}</div></section>`:""}
+  ${e.ch?`<section class="s"><h2>Що змінилося порівняно з МКХ-10</h2><p class="chg">${esc(e.ch)}</p></section>`:""}
+  </div>`;
+  $("#back").onclick=()=>{location.hash="";};
+}
+
+function renderHome(){
+  const n10=new Set(),nds=new Set();let subs=0;DATA.forEach(e=>{(e.i10||[]).forEach(x=>n10.add(x[0]));(e.dsm||[]).forEach(x=>nds.add(x[0]));subs+=(e.sub||[]).length});
+  const news=DATA.filter(e=>e.new);
+  const lab=(e,sys,code)=>{const f=(e[sys]||[]).find(x=>x[0]===code);return f?f[1]:""};
+  $("#main").innerHTML=`<div class="card home"><h1>Один пошук по трьох класифікаціях</h1>
+  <p class="lead">Введіть код МКХ-11, МКХ-10 чи DSM-5-TR або назву українською чи англійською. Картка діагнозу покаже опис, діагностичні вимоги, диференційну діагностику та відповідники в інших системах.</p>
+  <div class="chips">${["F32.1","6B41","F60.3","F43.1","ПТСР","біполярний","borderline","дефіцит уваги"].map(x=>`<button class="chip" data-q="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+  <div class="walk"><div class="whead"><span class="c10">МКХ-10</span><span></span><span class="c11">МКХ-11</span><span></span><span class="cds">DSM-5-TR</span></div>
+  ${WALK.map(([a,b,c])=>{const e=BY[b];return e?`<a class="wrow" href="#${hid(b)}" style="text-decoration:none"><span class="wcell"><span class="code c10">${a}</span>${esc(lab(e,"i10",a))}</span><span class="arr"></span><span class="wcell w11"><span class="code c11">${b}</span><b>${esc(e.n)}</b></span><span class="arr l"></span><span class="wcell"><span class="code cds">${c}</span>${esc(lab(e,"dsm",c))}</span></a>`:""}).join("")}</div>
+  <div class="stats"><div class="stat"><b>${DATA.length}</b><span>діагностичних категорій</span></div><div class="stat"><b>${subs}</b><span>підкодів МКХ-11</span></div><div class="stat"><b>${n10.size}</b><span>кодів МКХ-10</span></div><div class="stat"><b>${nds.size}</b><span>кодів DSM-5-TR</span></div></div>
+  <section class="s"><h2>Нове в МКХ-11 <small>${news.length} категорій</small></h2><div class="chips">${news.map(e=>`<a class="chip" style="text-decoration:none" href="#${hid(e.c)}"><span class="code c11">${esc(e.c)}</span> ${esc(e.n)}</a>`).join("")}</div></section></div>`;
+}
+
+function renderTable(){
+  $("#main").innerHTML=`<div class="card"><h1>Таблиця відповідностей</h1><p class="lead">Усі категорії з кодами трьох класифікацій. Натисніть рядок, щоб відкрити картку.</p>
+  <div class="tf"><input id="tq" type="search" placeholder="Фільтр за кодом або назвою" aria-label="Фільтр таблиці"><select id="tb" aria-label="Розділ"><option value="">Усі розділи</option>${BLOCKS.map(b=>`<option value="${b[0]}">${esc(b[1]+" "+b[2])}</option>`).join("")}</select></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>МКХ-11</th><th>Назва</th><th>МКХ-10</th><th>DSM-5-TR</th></tr></thead><tbody id="tbody"></tbody></table></div></div>`;
+  const draw=()=>{const q=$("#tq").value.trim(),b=$("#tb").value;let es=DATA;
+    if(q){const keep=new Set(search(q).map(r=>r.e));es=es.filter(e=>keep.has(e))}
+    if(b)es=es.filter(e=>e.b===b);
+    $("#tbody").innerHTML=es.map(e=>`<tr class="cp" data-go="${hid(e.c)}"><td class="code c11" data-l="МКХ-11">${esc(e.c)}</td><td data-l="Назва">${esc(e.n)}</td><td class="code c10" data-l="МКХ-10">${esc((e.i10||[]).map(x=>x[0]).join(", "))}</td><td class="code cds" data-l="DSM-5-TR">${esc((e.dsm||[]).map(x=>x[0]).join(", "))}</td></tr>`).join("")||`<tr><td colspan="4" class="empty">Нічого не знайдено</td></tr>`};
+  $("#tq").oninput=draw;$("#tb").onchange=draw;draw();
+}
+
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  $("#nv-home").toggleAttribute("aria-current",h!=="table");$("#nv-table").toggleAttribute("aria-current",h==="table");
+  if(h==="table"){cur=null;document.body.classList.remove("detail");renderTable()}
+  else if(h){const e=BY[h.replace(/-/g,".")]||resolve(h.replace(/-/g,"."));
+    if(e){cur=e;document.body.classList.add("detail");renderDetail(e);recent=[e.c,...recent.filter(c=>c!==e.c)].slice(0,20);store.set("recent",recent);document.title=e.c+" "+e.n;window.scrollTo(0,0)}
+    else{cur=null;renderHome()}}
+  else{cur=null;document.body.classList.remove("detail");document.title="Довідник МКХ-11";renderHome()}
+  $("#nv-home").setAttribute("aria-current",h!=="table"?"page":"false");$("#nv-table").setAttribute("aria-current",h==="table"?"page":"false");
+  renderList();
+}
+
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1600)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt);toast("Скопійовано: "+txt)}catch(e){toast("Не вдалося скопіювати")}}
+function setQ(v){$("#q").value=v;$("#clr").hidden=!v;renderList();if(v&&matchMedia("(max-width:860px)").matches){document.body.classList.remove("detail");window.scrollTo(0,0)}}
+
+document.addEventListener("click",ev=>{
+  const t=ev.target.closest("[data-find],[data-q],[data-copy],[data-go],[data-blk],#fav,#cpy,#req li:not(.hd),[data-s],#tabs button");if(!t)return;
+  if(t.dataset.find){setQ(parts(t.dataset.find)[0]||t.dataset.find);$("#q").focus()}
+  else if(t.dataset.q){setQ(t.dataset.q)}
+  else if(t.dataset.copy)copy(t.dataset.copy);
+  else if(t.dataset.go)location.hash=t.dataset.go;
+  else if(t.dataset.blk){setQ("");tab="blocks";renderList();const d=[...document.querySelectorAll("details.blk")][BLOCKS.findIndex(b=>b[0]===t.dataset.blk)];if(d){d.open=true;if(matchMedia("(max-width:860px)").matches){location.hash=""}d.scrollIntoView({block:"start"})}}
+  else if(t.id==="fav"){const c=cur.c;favs=favs.includes(c)?favs.filter(x=>x!==c):[c,...favs];store.set("favs",favs);t.setAttribute("aria-pressed",favs.includes(c));toast(favs.includes(c)?"Додано в обране":"Прибрано з обраного");renderList()}
+  else if(t.id==="cpy")copy(cur.c+" "+cur.n);
+  else if(t.dataset.s){scope=t.dataset.s;store.set("scope",scope);document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b===t));renderList()}
+  else if(t.closest("#tabs")){tab=t.dataset.t;renderList()}
+  else if(t.closest("#req")){const on=!t.classList.contains("on");t.classList.toggle("on",on);t.setAttribute("aria-checked",on);const all=document.querySelectorAll("#req li:not(.hd)"),n=document.querySelectorAll("#req li.on").length;$("#cnt").textContent=n?`Відмічено ${n} з ${all.length}`:"Відмічайте наявні ознаки"}
+});
+document.addEventListener("keydown",ev=>{
+  if(ev.key==="/"&&document.activeElement!==$("#q")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ev.preventDefault();$("#q").focus()}
+  if((ev.key===" "||ev.key==="Enter")&&ev.target.matches("#req li[role=checkbox]")){ev.preventDefault();ev.target.click()}
+});
+$("#q").addEventListener("input",()=>{$("#clr").hidden=!$("#q").value;renderList()});
+$("#q").addEventListener("keydown",ev=>{if(ev.key==="Enter"){const a=document.querySelector("#list .item");if(a){location.hash=a.getAttribute("href").slice(1);if(matchMedia("(max-width:860px)").matches)setQ("")}}if(ev.key==="Escape")setQ("")});
+$("#clr").onclick=()=>{setQ("");$("#q").focus()};
+$("#list").addEventListener("click",ev=>{const a=ev.target.closest("a.item");if(a&&matchMedia("(max-width:860px)").matches&&$("#q").value){$("#q").value="";$("#clr").hidden=true;document.body.classList.remove("searching")}});
+document.querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===scope));
+window.addEventListener("hashchange",route);
+
+(async()=>{
+  try{
+    const res=await fetch("data.json");const rd=res.body.getReader();const ch=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;const p=$("#prog");if(p)p.textContent=`Завантаження бази діагнозів… ${Math.round(got/1024)} КБ`}
+    const buf=new Uint8Array(got);let o=0;for(const c of ch){buf.set(c,o);o+=c.length}
+    DATA=JSON.parse(new TextDecoder().decode(buf));prep();route();
+  }catch(err){$("#main").innerHTML=`<p class="empty">Не вдалося завантажити базу діагнозів. Оновіть сторінку.</p>`;$("#list").innerHTML=""}
+})();
+}
+</script>
+
+</body>
+</html>
